@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProcureGuard — 3-Way Match Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body> 
+
+<!-- ═══════════════════════════════ TOP NAV ═══════════════════════════════ -->
+<nav class="topnav">
+  <div class="nav-inner">
+
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="nav-name">ProcureGuard</span>
+      <div class="nav-sep"></div>
+      <span class="nav-module">3-Way Match Audit</span>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        Audit Engine Ready
+      </div>
+      <div class="nav-pipeline">
+        <span class="pipe-step pipe-po">PO</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="pipe-step pipe-grn">GRN</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="pipe-step pipe-inv">INV</span>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ PAGE ═══════════════════════════════ -->
+<div class="page">
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Procurement Intelligence
+        </div>
+        <h1 class="hero-title">Automated Fraud &amp; Error Detection</h1>
+        <p class="hero-desc">Cross-validate Purchase Orders, Delivery Receipts, and Vendor Invoices in real time. Every discrepancy is quantified before payment is released.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat">
+          <div class="hstat-val">3</div>
+          <div class="hstat-lbl">Docs Matched</div>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat">
+          <div class="hstat-val">3</div>
+          <div class="hstat-lbl">Fraud Patterns</div>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat">
+          <div class="hstat-val">100%</div>
+          <div class="hstat-lbl">Line Coverage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="main">
+
+    <!-- ── Step 1 ── -->
+    <div class="section-head">
+      <span class="section-step">Step 01</span>
+      <h2 class="section-title">Input Documents</h2>
+      <span class="section-desc">Populate all three source documents, then run the audit.</span>
+      <div class="section-btns">
+        <button class="btn btn-sm btn-ghost" onclick="loadDemo()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Load Demo
+        </button>
+        <button class="btn btn-sm btn-ghost-red" onclick="clearAll()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Document Cards -->
+    <div class="doc-grid">
+
+      <!-- Purchase Order -->
+      <div class="doc-card">
+        <div class="doc-card-head dch-po">
+          <div class="doc-head-left">
+            <div class="doc-icon di-po">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="doc-card-name">Purchase Order</div>
+              <div class="doc-card-sub">Approved procurement</div>
+            </div>
+          </div>
+          <span class="doc-type-chip dtc-po">PO</span>
+        </div>
+        <div class="doc-card-body">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr>
+                <th>SKU</th><th>Description</th><th>Qty</th><th>Unit Price</th><th></th>
+              </tr></thead>
+              <tbody id="po-rows"></tbody>
+            </table>
+          </div>
+          <button class="btn btn-add btn-add-po" onclick="addRow('po')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            Add Line Item
+          </button>
+        </div>
+      </div>
+
+      <!-- GRN -->
+      <div class="doc-card">
+        <div class="doc-card-head dch-grn">
+          <div class="doc-head-left">
+            <div class="doc-icon di-grn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="12" y1="22.08" x2="12" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="doc-card-name">Delivery Receipt</div>
+              <div class="doc-card-sub">Goods received note</div>
+            </div>
+          </div>
+          <span class="doc-type-chip dtc-grn">GRN</span>
+        </div>
+        <div class="doc-card-body">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr>
+                <th>SKU</th><th>Description</th><th>Qty Received</th><th></th>
+              </tr></thead>
+              <tbody id="grn-rows"></tbody>
+            </table>
+          </div>
+          <button class="btn btn-add btn-add-grn" onclick="addRow('grn')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            Add Line Item
+          </button>
+        </div>
+      </div>
+
+      <!-- Invoice -->
+      <div class="doc-card">
+        <div class="doc-card-head dch-inv">
+          <div class="doc-head-left">
+            <div class="doc-icon di-inv">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M2 10h20" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M6 15h4M14 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="doc-card-name">Vendor Invoice</div>
+              <div class="doc-card-sub">Billed by supplier</div>
+            </div>
+          </div>
+          <span class="doc-type-chip dtc-inv">INV</span>
+        </div>
+        <div class="doc-card-body">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr>
+                <th>SKU</th><th>Description</th><th>Qty</th><th>Unit Price</th><th></th>
+              </tr></thead>
+              <tbody id="inv-rows"></tbody>
+            </table>
+          </div>
+          <button class="btn btn-add btn-add-inv" onclick="addRow('inv')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            Add Line Item
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /doc-grid -->
+
+    <!-- Audit CTA -->
+    <div class="audit-cta">
+      <div class="cta-left">
+        <div class="cta-title">Ready to run the audit?</div>
+        <div class="cta-sub">The engine cross-references all three documents line by line and surfaces every pricing, quantity, and authorization discrepancy.</div>
+      </div>
+      <button class="btn btn-lg btn-primary" onclick="runAudit()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Run 3-Way Match Audit
+      </button>
+    </div>
+
+    <!-- ══════════════ RESULTS ══════════════ -->
+    <div id="results" style="display:none">
+
+      <div class="section-divider"></div>
+
+      <div class="section-head" style="margin-bottom: 20px;">
+        <span class="section-step">Step 02</span>
+        <h2 class="section-title">Audit Results</h2>
+        <span class="section-desc">All findings ranked by severity with recoverable amounts.</span>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="kpi-row" id="kpi-row"></div>
+
+      <!-- Breakdown -->
+      <div class="breakdown-row" id="breakdown-row"></div>
+
+      <!-- Findings Table -->
+      <div class="findings-card">
+        <div class="findings-card-head">
+          <div class="fch-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Detailed Findings
+          </div>
+          <span id="findings-badge" class="findings-badge"></span>
+        </div>
+        <div class="tbl-wrap" style="border:none;border-radius:0;">
+          <table class="ftbl">
+            <thead>
+              <tr>
+                <th style="width:36px;text-align:center">#</th>
+                <th>SKU</th>
+                <th>Description</th>
+                <th>Discrepancy Type</th>
+                <th>Details</th>
+                <th style="text-align:right">Recoverable</th>
+                <th>Severity</th>
+              </tr>
+            </thead>
+            <tbody id="findings-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Verdict -->
+      <div id="verdict"></div>
+
+    </div><!-- /results -->
+
+  </main>
+
+  <footer class="footer">
+    <span>ProcureGuard</span>
+    <span class="fdot">·</span>
+    <span>3-Way Match Audit System</span>
+    <span class="fdot">·</span>
+    <span>Financial Integrity Engine</span>
+  </footer>
+
+</div><!-- /page -->
+
+<script src="audit.js"></script>
+</body>
+</html>
